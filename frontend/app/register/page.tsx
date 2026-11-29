@@ -10,6 +10,7 @@ export default function RegisterPage() {
   const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [fullName, setFullName] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
@@ -115,9 +116,10 @@ export default function RegisterPage() {
             <label className="block text-white/60 text-xs font-medium uppercase tracking-wider mb-2" htmlFor="password">
               Password
             </label>
-            <input
+            <div className="relative">
+              <input
               id="password"
-              type="password"
+              type={showPassword ? "text" : "password"}
               autoComplete="new-password"
               required
               minLength={6}
@@ -125,8 +127,18 @@ export default function RegisterPage() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="••••••••"
-              className="w-full px-3.5 py-2.5 rounded-lg input-static text-xs font-medium"
+              className="w-full pl-3.5 pr-14 py-2.5 rounded-lg input-static text-xs font-medium"
             />
+              <button
+                type="button"
+                onClick={() => setShowPassword((v) => !v)}
+                aria-pressed={showPassword}
+                aria-label="Show password"
+                className="absolute inset-y-0 right-0 px-3.5 text-[11px] font-medium text-white/60 hover:text-white cursor-pointer"
+              >
+                {showPassword ? "Hide" : "Show"}
+              </button>
+            </div>
             <p id="password-hint" className="mt-1.5 text-white/50 text-[11px]">
               At least 6 characters.
             </p>
