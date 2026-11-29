@@ -59,8 +59,8 @@ export default function DashboardPage() {
 
           <div className="flex items-center gap-2">
             <span className="px-3 py-1.5 rounded-lg border border-white/15 bg-[#0a0a0a] text-xs font-mono text-white/80 font-medium flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-emerald-400" />
-              Operational
+              <span aria-hidden="true" className={`w-2 h-2 rounded-full ${error ? "bg-red-400" : loading ? "bg-white/40" : "bg-emerald-400"}`} />
+              {error ? "Unavailable" : loading ? "Checking…" : "Operational"}
             </span>
           </div>
         </div>
@@ -107,10 +107,10 @@ export default function DashboardPage() {
               <div className="black-card p-6 rounded-xl space-y-2">
                 <span className="text-white/50 text-[11px] font-mono uppercase tracking-wider block">Avg Latency</span>
                 <h2 className="text-3xl font-extrabold text-white tracking-tight">
-                  {metrics?.average_response_time_sec}s
+                  {metrics?.average_response_time_sec.toFixed(2)}s
                 </h2>
                 <p className="text-[11px] text-white/40 font-normal">
-                  Retrieval: {metrics?.average_retrieval_time_sec}s
+                  Retrieval: {metrics?.average_retrieval_time_sec.toFixed(2)}s
                 </p>
               </div>
 
@@ -133,7 +133,7 @@ export default function DashboardPage() {
                 <h3 className="text-sm font-bold text-white">Helpfulness Feedback</h3>
                 <div className="flex items-center gap-5">
                   <div className="text-4xl font-extrabold text-white">
-                    {metrics?.helpfulness_rating_percent}%
+                    {metrics?.helpfulness_rating_percent.toFixed(1)}%
                   </div>
                   <div className="flex-1 space-y-1.5">
                     <p className="text-xs text-white/60 font-normal leading-relaxed">
@@ -154,7 +154,7 @@ export default function DashboardPage() {
                 <h3 className="text-sm font-bold text-white">RAG Error Rate</h3>
                 <div className="flex items-center gap-5">
                   <div className={`text-4xl font-extrabold ${metrics && metrics.error_rate_percent > 5 ? "text-red-400" : "text-white/60"}`}>
-                    {metrics?.error_rate_percent}%
+                    {metrics?.error_rate_percent.toFixed(1)}%
                   </div>
                   <div className="flex-1 space-y-1.5">
                     <p className="text-xs text-white/60 font-normal leading-relaxed">
