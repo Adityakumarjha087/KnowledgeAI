@@ -52,8 +52,8 @@ export default function Sidebar({ children }: SidebarProps) {
     return (
       <div className="flex h-screen w-screen items-center justify-center bg-[#000000] text-white font-sans relative">
         <FuturisticCanvas />
-        <div className="flex flex-col items-center gap-3 z-10">
-          <div className="w-8 h-8 border-2 border-white/20 border-t-white rounded-full animate-spin" />
+        <div role="status" aria-live="polite" className="flex flex-col items-center gap-3 z-10">
+          <div aria-hidden="true" className="w-8 h-8 border-2 border-white/20 border-t-white rounded-full animate-spin" />
           <span className="text-xs font-mono text-white/50">Loading workspace...</span>
         </div>
       </div>
@@ -65,7 +65,7 @@ export default function Sidebar({ children }: SidebarProps) {
       name: "Dashboard",
       path: "/dashboard",
       icon: (
-        <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
+        <svg aria-hidden="true" className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
           <path strokeLinecap="round" strokeLinejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2H6a2 2 0 01-2-2v-4zM14 16a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2h-2a2 2 0 01-2-2v-4z" />
         </svg>
       ),
@@ -74,7 +74,7 @@ export default function Sidebar({ children }: SidebarProps) {
       name: "Chat Assistant",
       path: "/chat",
       icon: (
-        <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
+        <svg aria-hidden="true" className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
           <path strokeLinecap="round" strokeLinejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
         </svg>
       ),
@@ -83,7 +83,7 @@ export default function Sidebar({ children }: SidebarProps) {
       name: "RAG Evaluation",
       path: "/evaluation",
       icon: (
-        <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
+        <svg aria-hidden="true" className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
           <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
         </svg>
       ),
@@ -104,6 +104,7 @@ export default function Sidebar({ children }: SidebarProps) {
           <span className="font-bold text-sm tracking-tight text-white">KnowledgeAI</span>
         </Link>
         <button
+          type="button"
           onClick={() => setMobileOpen(!mobileOpen)}
           aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
           aria-expanded={mobileOpen}
@@ -121,7 +122,7 @@ export default function Sidebar({ children }: SidebarProps) {
         fixed md:sticky top-0 bottom-0 z-30
         w-64 border-r border-white/10 bg-[#050505]/95 backdrop-blur-xl
         flex flex-col justify-between p-6 shrink-0 h-screen transition-transform duration-300
-        ${mobileOpen ? "translate-x-0" : "-translate-x-full md:translate-x-0"}
+        ${mobileOpen ? "translate-x-0" : "-translate-x-full max-md:invisible md:translate-x-0"}
       `}>
         <div>
           {/* Logo Title */}
@@ -164,14 +165,15 @@ export default function Sidebar({ children }: SidebarProps) {
         <div className="pt-5 border-t border-white/10 flex flex-col gap-3">
           <div className="flex flex-col px-3 py-2 rounded-lg bg-[#0d0d0d] border border-white/10">
             <span className="text-white/40 text-[10px] font-bold uppercase tracking-wider">Account</span>
-            <span className="text-white/90 text-xs font-medium truncate mt-0.5">{userEmail}</span>
+            <span title={userEmail} className="text-white/90 text-xs font-medium truncate mt-0.5">{userEmail}</span>
           </div>
 
           <button
+            type="button"
             onClick={handleLogout}
             className="flex items-center justify-center gap-2 px-3 py-2 rounded-lg border border-white/10 bg-[#0d0d0d] text-xs font-semibold text-white/60 hover:bg-red-950/30 hover:border-red-500/30 hover:text-red-400 transition-colors cursor-pointer"
           >
-            <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
+            <svg aria-hidden="true" className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
               <path strokeLinecap="round" strokeLinejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
             </svg>
             Sign Out
