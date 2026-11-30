@@ -78,6 +78,7 @@ export default function EvaluationPage() {
           </div>
 
           <button
+            type="button"
             onClick={handleRunEvaluation}
             disabled={loading || running}
             aria-busy={running}
@@ -106,8 +107,17 @@ export default function EvaluationPage() {
         )}
 
         {error && (
-          <div role="alert" className="p-3.5 rounded-lg border border-red-500/30 bg-red-500/10 text-red-300 text-xs font-medium max-w-lg">
-            {error}
+          <div role="alert" className="p-3.5 rounded-lg border border-red-500/30 bg-red-500/10 text-red-300 text-xs font-medium max-w-lg flex items-center justify-between gap-4">
+            <span>{error}</span>
+            {!report && (
+              <button
+                type="button"
+                onClick={() => fetchEvaluation(true)}
+                className="shrink-0 px-3 py-1.5 rounded-lg border border-red-400/40 text-red-200 hover:bg-red-500/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-red-300"
+              >
+                Retry
+              </button>
+            )}
           </div>
         )}
 
@@ -116,7 +126,7 @@ export default function EvaluationPage() {
             <div aria-hidden="true" className="w-8 h-8 border-2 border-white/20 border-t-white rounded-full animate-spin" />
             <span className="sr-only">Loading evaluation report</span>
           </div>
-        ) : (
+        ) : report ? (
           <div className="space-y-6">
             {/* Scorecard Grids */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -124,12 +134,12 @@ export default function EvaluationPage() {
               <div className="black-card p-6 rounded-xl space-y-2.5">
                 <span className="text-white/50 text-[11px] font-mono uppercase tracking-wider block">Faithfulness</span>
                 <h2 className="text-3xl font-extrabold text-white tracking-tight">
-                  {report?.metrics.faithfulness}%
+                  {report.metrics.faithfulness}%
                 </h2>
-                <div role="progressbar" aria-label="Faithfulness" aria-valuemin={0} aria-valuemax={100} aria-valuenow={report?.metrics.faithfulness || 0} className="w-full bg-white/10 h-1.5 rounded-full overflow-hidden">
+                <div role="progressbar" aria-label="Faithfulness" aria-valuemin={0} aria-valuemax={100} aria-valuenow={report.metrics.faithfulness || 0} className="w-full bg-white/10 h-1.5 rounded-full overflow-hidden">
                   <div 
                     className="bg-white h-full rounded-full transition-all duration-500" 
-                    style={{ width: `${report?.metrics.faithfulness || 0}%` }}
+                    style={{ width: `${report.metrics.faithfulness || 0}%` }}
                   />
                 </div>
                 <p className="text-[10px] text-white/40 font-mono">Zero hallucination claims</p>
@@ -139,12 +149,12 @@ export default function EvaluationPage() {
               <div className="black-card p-6 rounded-xl space-y-2.5">
                 <span className="text-white/50 text-[11px] font-mono uppercase tracking-wider block">Answer Relevance</span>
                 <h2 className="text-3xl font-extrabold text-white tracking-tight">
-                  {report?.metrics.answer_relevance}%
+                  {report.metrics.answer_relevance}%
                 </h2>
-                <div role="progressbar" aria-label="Answer relevance" aria-valuemin={0} aria-valuemax={100} aria-valuenow={report?.metrics.answer_relevance || 0} className="w-full bg-white/10 h-1.5 rounded-full overflow-hidden">
+                <div role="progressbar" aria-label="Answer relevance" aria-valuemin={0} aria-valuemax={100} aria-valuenow={report.metrics.answer_relevance || 0} className="w-full bg-white/10 h-1.5 rounded-full overflow-hidden">
                   <div 
                     className="bg-white h-full rounded-full transition-all duration-500" 
-                    style={{ width: `${report?.metrics.answer_relevance || 0}%` }}
+                    style={{ width: `${report.metrics.answer_relevance || 0}%` }}
                   />
                 </div>
                 <p className="text-[10px] text-white/40 font-mono">Direct query alignment</p>
@@ -154,12 +164,12 @@ export default function EvaluationPage() {
               <div className="black-card p-6 rounded-xl space-y-2.5">
                 <span className="text-white/50 text-[11px] font-mono uppercase tracking-wider block">Context Recall</span>
                 <h2 className="text-3xl font-extrabold text-white tracking-tight">
-                  {report?.metrics.context_recall}%
+                  {report.metrics.context_recall}%
                 </h2>
-                <div role="progressbar" aria-label="Context recall" aria-valuemin={0} aria-valuemax={100} aria-valuenow={report?.metrics.context_recall || 0} className="w-full bg-white/10 h-1.5 rounded-full overflow-hidden">
+                <div role="progressbar" aria-label="Context recall" aria-valuemin={0} aria-valuemax={100} aria-valuenow={report.metrics.context_recall || 0} className="w-full bg-white/10 h-1.5 rounded-full overflow-hidden">
                   <div 
                     className="bg-white h-full rounded-full transition-all duration-500" 
-                    style={{ width: `${report?.metrics.context_recall || 0}%` }}
+                    style={{ width: `${report.metrics.context_recall || 0}%` }}
                   />
                 </div>
                 <p className="text-[10px] text-white/40 font-mono">Gold standard recall</p>
@@ -169,12 +179,12 @@ export default function EvaluationPage() {
               <div className="black-card p-6 rounded-xl space-y-2.5">
                 <span className="text-white/50 text-[11px] font-mono uppercase tracking-wider block">Citation Accuracy</span>
                 <h2 className="text-3xl font-extrabold text-white tracking-tight">
-                  {report?.metrics.citation_accuracy}%
+                  {report.metrics.citation_accuracy}%
                 </h2>
-                <div role="progressbar" aria-label="Citation accuracy" aria-valuemin={0} aria-valuemax={100} aria-valuenow={report?.metrics.citation_accuracy || 0} className="w-full bg-white/10 h-1.5 rounded-full overflow-hidden">
+                <div role="progressbar" aria-label="Citation accuracy" aria-valuemin={0} aria-valuemax={100} aria-valuenow={report.metrics.citation_accuracy || 0} className="w-full bg-white/10 h-1.5 rounded-full overflow-hidden">
                   <div 
                     className="bg-white h-full rounded-full transition-all duration-500" 
-                    style={{ width: `${report?.metrics.citation_accuracy || 0}%` }}
+                    style={{ width: `${report.metrics.citation_accuracy || 0}%` }}
                   />
                 </div>
                 <p className="text-[10px] text-white/40 font-mono">Exact segment verification</p>
@@ -192,7 +202,7 @@ export default function EvaluationPage() {
                 <div className="p-4 rounded-lg bg-[#050505] border border-white/10 space-y-1">
                   <span className="text-white/40 text-[10px] font-mono uppercase tracking-wider">Avg Latency</span>
                   <div className="text-xl font-bold text-white tracking-tight">
-                    {report?.performance.average_latency_sec} <span className="text-xs text-white/40 font-normal">sec</span>
+                    {report.performance.average_latency_sec} <span className="text-xs text-white/40 font-normal">sec</span>
                   </div>
                   <p className="text-[11px] text-white/40 font-mono">Streaming response time</p>
                 </div>
@@ -200,7 +210,7 @@ export default function EvaluationPage() {
                 <div className="p-4 rounded-lg bg-[#050505] border border-white/10 space-y-1">
                   <span className="text-white/40 text-[10px] font-mono uppercase tracking-wider">Token Footprint</span>
                   <div className="text-xl font-bold text-white tracking-tight">
-                    {report?.performance.average_tokens.toLocaleString()} <span className="text-xs text-white/40 font-normal">tokens</span>
+                    {report.performance.average_tokens.toLocaleString()} <span className="text-xs text-white/40 font-normal">tokens</span>
                   </div>
                   <p className="text-[11px] text-white/40 font-mono">Context + answer size</p>
                 </div>
@@ -208,14 +218,14 @@ export default function EvaluationPage() {
                 <div className="p-4 rounded-lg bg-[#050505] border border-white/10 space-y-1">
                   <span className="text-white/40 text-[10px] font-mono uppercase tracking-wider">Unit Cost</span>
                   <div className="text-xl font-bold text-white tracking-tight">
-                    ${report?.performance.estimated_cost_per_request.toFixed(6)}
+                    ${report.performance.estimated_cost_per_request.toFixed(6)}
                   </div>
                   <p className="text-[11px] text-white/40 font-mono">Cost per query</p>
                 </div>
               </div>
             </div>
           </div>
-        )}
+        ) : null}
       </div>
     </Sidebar>
   );
