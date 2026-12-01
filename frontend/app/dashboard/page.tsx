@@ -39,6 +39,9 @@ export default function DashboardPage() {
     fetchMetrics();
   }, [fetchMetrics]);
 
+  const hasFeedback = (metrics?.total_feedback_submissions ?? 0) > 0;
+  const hasQueries = (metrics?.total_questions ?? 0) > 0;
+
   return (
     <Sidebar>
       <div className="flex flex-col flex-1 max-w-6xl mx-auto w-full space-y-8">
@@ -132,12 +135,19 @@ export default function DashboardPage() {
               <div className="black-card p-6 rounded-xl space-y-3">
                 <h3 className="text-sm font-bold text-white">Helpfulness Feedback</h3>
                 <div className="flex items-center gap-5">
-                  <div className="text-4xl font-extrabold text-white">
-                    {metrics?.helpfulness_rating_percent.toFixed(1)}%
+                  <div className={`font-extrabold text-white ${hasFeedback ? "text-4xl" : "text-2xl text-white/50"}`}>
+                    {hasFeedback ? `${metrics?.helpfulness_rating_percent.toFixed(1)}%` : "No ratings yet"}
                   </div>
                   <div className="flex-1 space-y-1.5">
                     <p className="text-xs text-white/60 font-normal leading-relaxed">
-                      Percentage of generated answers rated as <strong className="text-white font-semibold">helpful</strong> by users.
+                      {hasFeedback ? (
+                        <>
+                          Percentage of generated answers rated as <strong className="text-white font-semibold">helpful</strong> by users
+                          ({metrics?.total_feedback_submissions} {metrics?.total_feedback_submissions === 1 ? "rating" : "ratings"}).
+                        </>
+                      ) : (
+                        "Rate answers in the chat with the thumbs buttons and the helpfulness score will appear here."
+                      )}
                     </p>
                     <div role="progressbar" aria-label="Helpfulness rating" aria-valuemin={0} aria-valuemax={100} aria-valuenow={metrics?.helpfulness_rating_percent || 0} className="w-full bg-white/10 border border-white/10 h-2 rounded-full overflow-hidden">
                       <div 
@@ -153,8 +163,8 @@ export default function DashboardPage() {
               <div className="black-card p-6 rounded-xl space-y-3">
                 <h3 className="text-sm font-bold text-white">RAG Error Rate</h3>
                 <div className="flex items-center gap-5">
-                  <div className={`text-4xl font-extrabold ${metrics && metrics.error_rate_percent > 5 ? "text-red-400" : "text-white/60"}`}>
-                    {metrics?.error_rate_percent.toFixed(1)}%
+                  <div className={`font-extrabold ${hasQueries ? "text-4xl" : "text-2xl"} ${metrics && metrics.error_rate_percent > 5 ? "text-red-400" : "text-white/60"}`}>
+                    {hasQueries ? `${metrics?.error_rate_percent.toFixed(1)}%` : "No queries yet"}
                   </div>
                   <div className="flex-1 space-y-1.5">
                     <p className="text-xs text-white/60 font-normal leading-relaxed">
