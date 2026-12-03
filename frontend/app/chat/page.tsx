@@ -646,7 +646,7 @@ export default function ChatPage() {
       {/* Modal: Source Inspector */}
       {inspectSource && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-md p-4">
-          <div role="dialog" aria-modal="true" aria-label="Source citation inspector" className="black-card w-full max-w-xl rounded-2xl p-6 space-y-4 shadow-2xl border border-white/20">
+          <div role="dialog" aria-modal="true" aria-label="Source citation inspector" className="black-card w-full max-w-xl max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-2xl p-6 space-y-4 shadow-2xl border border-white/20">
             <div className="flex justify-between items-center pb-3 border-b border-white/10">
               <h3 className="font-bold text-white text-sm flex items-center gap-2">
                 <span>📄</span> Source Citation Inspector
@@ -676,7 +676,7 @@ export default function ChatPage() {
       {/* Modal: Feedback */}
       {feedbackMessageId !== null && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-md p-4">
-          <div role="dialog" aria-modal="true" aria-label="Answer feedback" className="black-card w-full max-w-md rounded-2xl p-6 space-y-4 shadow-2xl border border-white/20">
+          <div role="dialog" aria-modal="true" aria-label="Answer feedback" className="black-card w-full max-w-md max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-2xl p-6 space-y-4 shadow-2xl border border-white/20">
             <div className="flex justify-between items-center pb-3 border-b border-white/10">
               <h3 className="font-bold text-white text-sm">Answer Feedback</h3>
               <button onClick={() => setFeedbackMessageId(null)} aria-label="Close" className="text-white/40 hover:text-white cursor-pointer text-sm font-bold">
@@ -685,7 +685,7 @@ export default function ChatPage() {
             </div>
             <div className="space-y-3">
               <div>
-                <label className="block text-white/50 text-[10px] font-mono uppercase tracking-wider mb-1.5">Rating</label>
+                <span className="block text-white/50 text-[10px] font-mono uppercase tracking-wider mb-1.5">Rating</span>
                 <span className="text-xs font-semibold px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-white">
                   {feedbackRating === 1 ? "👍 Helpful" : "👎 Not Helpful"}
                 </span>
