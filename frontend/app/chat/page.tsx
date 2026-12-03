@@ -62,13 +62,19 @@ export default function ChatPage() {
   const dialogOpen = inspectSource !== null || feedbackMessageId !== null;
   useEffect(() => {
     if (!dialogOpen) return;
+    // Move focus into the dialog, and hand it back to the trigger when it closes.
+    const trigger = document.activeElement as HTMLElement | null;
+    document.querySelector<HTMLElement>('[role="dialog"]')?.focus();
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== "Escape") return;
       setInspectSource(null);
       setFeedbackMessageId(null);
     };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      trigger?.focus?.();
+    };
   }, [dialogOpen]);
 
   const fetchConversations = async () => {
@@ -646,7 +652,7 @@ export default function ChatPage() {
       {/* Modal: Source Inspector */}
       {inspectSource && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-md p-4">
-          <div role="dialog" aria-modal="true" aria-label="Source citation inspector" className="black-card w-full max-w-xl max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-2xl p-6 space-y-4 shadow-2xl border border-white/20">
+          <div role="dialog" aria-modal="true" tabIndex={-1} aria-label="Source citation inspector" className="black-card focus:outline-none w-full max-w-xl max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-2xl p-6 space-y-4 shadow-2xl border border-white/20">
             <div className="flex justify-between items-center pb-3 border-b border-white/10">
               <h3 className="font-bold text-white text-sm flex items-center gap-2">
                 <span>📄</span> Source Citation Inspector
@@ -676,7 +682,7 @@ export default function ChatPage() {
       {/* Modal: Feedback */}
       {feedbackMessageId !== null && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-md p-4">
-          <div role="dialog" aria-modal="true" aria-label="Answer feedback" className="black-card w-full max-w-md max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-2xl p-6 space-y-4 shadow-2xl border border-white/20">
+          <div role="dialog" aria-modal="true" tabIndex={-1} aria-label="Answer feedback" className="black-card focus:outline-none w-full max-w-md max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-2xl p-6 space-y-4 shadow-2xl border border-white/20">
             <div className="flex justify-between items-center pb-3 border-b border-white/10">
               <h3 className="font-bold text-white text-sm">Answer Feedback</h3>
               <button onClick={() => setFeedbackMessageId(null)} aria-label="Close" className="text-white/40 hover:text-white cursor-pointer text-sm font-bold">
