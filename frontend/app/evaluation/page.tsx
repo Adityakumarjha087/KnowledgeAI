@@ -142,7 +142,7 @@ export default function EvaluationPage() {
                     style={{ width: `${report.metrics.faithfulness || 0}%` }}
                   />
                 </div>
-                <p className="text-[10px] text-white/40 font-mono">Zero hallucination claims</p>
+                <p className="text-[10px] text-white/50 font-mono">Zero hallucination claims</p>
               </div>
 
               {/* Answer Relevance */}
@@ -157,7 +157,7 @@ export default function EvaluationPage() {
                     style={{ width: `${report.metrics.answer_relevance || 0}%` }}
                   />
                 </div>
-                <p className="text-[10px] text-white/40 font-mono">Direct query alignment</p>
+                <p className="text-[10px] text-white/50 font-mono">Direct query alignment</p>
               </div>
 
               {/* Context Recall */}
@@ -172,7 +172,7 @@ export default function EvaluationPage() {
                     style={{ width: `${report.metrics.context_recall || 0}%` }}
                   />
                 </div>
-                <p className="text-[10px] text-white/40 font-mono">Gold standard recall</p>
+                <p className="text-[10px] text-white/50 font-mono">Gold standard recall</p>
               </div>
 
               {/* Citation Accuracy */}
@@ -187,7 +187,7 @@ export default function EvaluationPage() {
                     style={{ width: `${report.metrics.citation_accuracy || 0}%` }}
                   />
                 </div>
-                <p className="text-[10px] text-white/40 font-mono">Exact segment verification</p>
+                <p className="text-[10px] text-white/50 font-mono">Exact segment verification</p>
               </div>
             </div>
 
@@ -195,32 +195,32 @@ export default function EvaluationPage() {
             <div className="black-card p-6 rounded-xl space-y-4">
               <div className="flex items-center justify-between border-b border-white/10 pb-3">
                 <h3 className="text-sm font-bold text-white">Pipeline Execution Telemetry</h3>
-                <span className="text-xs font-mono text-white/40">Benchmark Suite</span>
+                <span className="text-xs font-mono text-white/50">Benchmark Suite</span>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div className="p-4 rounded-lg bg-[#050505] border border-white/10 space-y-1">
-                  <span className="text-white/40 text-[10px] font-mono uppercase tracking-wider">Avg Latency</span>
+                  <span className="text-white/50 text-[10px] font-mono uppercase tracking-wider">Avg Latency</span>
                   <div className="text-xl font-bold text-white tracking-tight">
-                    {report.performance.average_latency_sec} <span className="text-xs text-white/40 font-normal">sec</span>
+                    {report.performance.average_latency_sec} <span className="text-xs text-white/50 font-normal">sec</span>
                   </div>
-                  <p className="text-[11px] text-white/40 font-mono">Streaming response time</p>
+                  <p className="text-[11px] text-white/50 font-mono">Streaming response time</p>
                 </div>
                 
                 <div className="p-4 rounded-lg bg-[#050505] border border-white/10 space-y-1">
-                  <span className="text-white/40 text-[10px] font-mono uppercase tracking-wider">Token Footprint</span>
+                  <span className="text-white/50 text-[10px] font-mono uppercase tracking-wider">Token Footprint</span>
                   <div className="text-xl font-bold text-white tracking-tight">
-                    {report.performance.average_tokens.toLocaleString()} <span className="text-xs text-white/40 font-normal">tokens</span>
+                    {report.performance.average_tokens.toLocaleString()} <span className="text-xs text-white/50 font-normal">tokens</span>
                   </div>
-                  <p className="text-[11px] text-white/40 font-mono">Context + answer size</p>
+                  <p className="text-[11px] text-white/50 font-mono">Context + answer size</p>
                 </div>
 
                 <div className="p-4 rounded-lg bg-[#050505] border border-white/10 space-y-1">
-                  <span className="text-white/40 text-[10px] font-mono uppercase tracking-wider">Unit Cost</span>
+                  <span className="text-white/50 text-[10px] font-mono uppercase tracking-wider">Unit Cost</span>
                   <div className="text-xl font-bold text-white tracking-tight">
                     ${report.performance.estimated_cost_per_request.toFixed(6)}
                   </div>
-                  <p className="text-[11px] text-white/40 font-mono">Cost per query</p>
+                  <p className="text-[11px] text-white/50 font-mono">Cost per query</p>
                 </div>
               </div>
             </div>

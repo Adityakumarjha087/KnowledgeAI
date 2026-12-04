@@ -335,7 +335,7 @@ export default function ChatPage() {
           </button>
 
           <div className="flex-1 overflow-y-auto space-y-1.5 pr-1">
-            <span className="text-white/40 text-[10px] font-mono uppercase tracking-wider px-2 block mb-1">Past Chats</span>
+            <span className="text-white/50 text-[10px] font-mono uppercase tracking-wider px-2 block mb-1">Past Chats</span>
             {listError && (
               <div role="alert" className="mx-1 mb-2 p-2 rounded-lg border border-red-500/30 bg-red-500/10 text-red-300 text-xs">
                 <p>{listError}</p>
@@ -348,7 +348,7 @@ export default function ChatPage() {
               </div>
             )}
             {conversations.length === 0 && !listError ? (
-              <p className="text-white/40 text-xs px-2 italic">No past conversations.</p>
+              <p className="text-white/50 text-xs px-2 italic">No past conversations.</p>
             ) : (
               conversations.map((conv) => {
                 const active = activeConvId === conv.id;
@@ -390,7 +390,7 @@ export default function ChatPage() {
                             setEditingConvId(conv.id);
                             setEditingTitle(conv.title);
                           }}
-                          className="p-1 text-white/40 hover:text-white cursor-pointer"
+                          className="p-1 text-white/50 hover:text-white cursor-pointer"
                           title="Rename"
                           aria-label={`Rename conversation ${conv.title}`}
                         >
@@ -400,7 +400,7 @@ export default function ChatPage() {
                         </button>
                         <button
                           onClick={() => handleDeleteConversation(conv.id)}
-                          className="p-1 text-white/40 hover:text-red-400 cursor-pointer"
+                          className="p-1 text-white/50 hover:text-red-400 cursor-pointer"
                           title="Delete"
                           aria-label={`Delete conversation ${conv.title}`}
                         >
@@ -435,7 +435,7 @@ export default function ChatPage() {
                     setAttachedDocId(null);
                     setAttachedFileName(null);
                   }}
-                  className="text-white/40 hover:text-white ml-1 text-xs cursor-pointer"
+                  className="text-white/50 hover:text-white ml-1 text-xs cursor-pointer"
                   title="Detach document from active chat"
                   aria-label="Detach document from active chat"
                 >
@@ -443,7 +443,7 @@ export default function ChatPage() {
                 </button>
               </div>
             ) : (
-              <div className="text-[11px] text-white/40 font-mono italic">
+              <div className="text-[11px] text-white/50 font-mono italic">
                 No document attached to this chat
               </div>
             )}
@@ -494,7 +494,7 @@ export default function ChatPage() {
                         <div className="mt-3.5 pt-3.5 border-t border-white/10 flex flex-col md:flex-row md:items-center justify-between gap-3">
                           {/* Sources Links */}
                           <div className="flex flex-wrap gap-1.5 items-center">
-                            <span className="text-[10px] text-white/40 font-mono uppercase tracking-wider">Sources:</span>
+                            <span className="text-[10px] text-white/50 font-mono uppercase tracking-wider">Sources:</span>
                             {msg.sources && msg.sources.length > 0 ? (
                               msg.sources.map((src, srcIdx) => (
                                 <button
@@ -506,7 +506,7 @@ export default function ChatPage() {
                                 </button>
                               ))
                             ) : (
-                              <span className="text-[11px] text-white/40 italic">No sources referenced.</span>
+                              <span className="text-[11px] text-white/50 italic">No sources referenced.</span>
                             )}
                           </div>
 
@@ -590,7 +590,7 @@ export default function ChatPage() {
                       setAttachedDocId(null);
                       setAttachedFileName(null);
                     }}
-                    className="text-white/40 hover:text-white ml-2 text-xs cursor-pointer"
+                    className="text-white/50 hover:text-white ml-2 text-xs cursor-pointer"
                     title="Remove attachment"
                     aria-label="Remove attachment"
                   >
@@ -657,7 +657,7 @@ export default function ChatPage() {
               <h3 className="font-bold text-white text-sm flex items-center gap-2">
                 <span>📄</span> Source Citation Inspector
               </h3>
-              <button onClick={() => setInspectSource(null)} aria-label="Close" className="text-white/40 hover:text-white cursor-pointer text-sm font-bold">
+              <button onClick={() => setInspectSource(null)} aria-label="Close" className="text-white/50 hover:text-white cursor-pointer text-sm font-bold">
                 ✕
               </button>
             </div>
@@ -685,7 +685,7 @@ export default function ChatPage() {
           <div role="dialog" aria-modal="true" tabIndex={-1} aria-label="Answer feedback" className="black-card focus:outline-none w-full max-w-md max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-2xl p-6 space-y-4 shadow-2xl border border-white/20">
             <div className="flex justify-between items-center pb-3 border-b border-white/10">
               <h3 className="font-bold text-white text-sm">Answer Feedback</h3>
-              <button onClick={() => setFeedbackMessageId(null)} aria-label="Close" className="text-white/40 hover:text-white cursor-pointer text-sm font-bold">
+              <button onClick={() => setFeedbackMessageId(null)} aria-label="Close" className="text-white/50 hover:text-white cursor-pointer text-sm font-bold">
                 ✕
               </button>
             </div>

@@ -94,7 +94,7 @@ export default function DashboardPage() {
                 <h2 className="text-3xl font-extrabold text-white tracking-tight">
                   {metrics?.total_documents}
                 </h2>
-                <p className="text-[11px] text-white/40 font-normal">PDF, DOCX, TXT, and Markdown</p>
+                <p className="text-[11px] text-white/50 font-normal">PDF, DOCX, TXT, and Markdown</p>
               </div>
 
               {/* Card 2: Questions */}
@@ -103,7 +103,7 @@ export default function DashboardPage() {
                 <h2 className="text-3xl font-extrabold text-white tracking-tight">
                   {metrics?.total_questions}
                 </h2>
-                <p className="text-[11px] text-white/40 font-normal">Processed with session memory</p>
+                <p className="text-[11px] text-white/50 font-normal">Processed with session memory</p>
               </div>
 
               {/* Card 3: Response Time */}
@@ -112,7 +112,7 @@ export default function DashboardPage() {
                 <h2 className="text-3xl font-extrabold text-white tracking-tight">
                   {metrics?.average_response_time_sec.toFixed(2)}s
                 </h2>
-                <p className="text-[11px] text-white/40 font-normal">
+                <p className="text-[11px] text-white/50 font-normal">
                   Retrieval: {metrics?.average_retrieval_time_sec.toFixed(2)}s
                 </p>
               </div>
@@ -123,7 +123,7 @@ export default function DashboardPage() {
                 <h2 className="text-3xl font-extrabold text-white tracking-tight">
                   ${metrics?.total_estimated_cost_usd.toFixed(4)}
                 </h2>
-                <p className="text-[11px] text-white/40 font-normal">
+                <p className="text-[11px] text-white/50 font-normal">
                   Tokens: {metrics?.total_tokens_used.toLocaleString()}
                 </p>
               </div>

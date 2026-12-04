@@ -151,7 +151,7 @@ export default function Sidebar({ children }: SidebarProps) {
                       : "border-transparent text-white/60 hover:bg-white/5 hover:text-white hover:border-white/10"
                   }`}
                 >
-                  <span className={active ? "text-black" : "text-white/40"}>
+                  <span className={active ? "text-black" : "text-white/50"}>
                     {item.icon}
                   </span>
                   {item.name}
@@ -164,7 +164,7 @@ export default function Sidebar({ children }: SidebarProps) {
         {/* User Card */}
         <div className="pt-5 border-t border-white/10 flex flex-col gap-3">
           <div className="flex flex-col px-3 py-2 rounded-lg bg-[#0d0d0d] border border-white/10">
-            <span className="text-white/40 text-[10px] font-bold uppercase tracking-wider">Account</span>
+            <span className="text-white/50 text-[10px] font-bold uppercase tracking-wider">Account</span>
             <span title={userEmail} className="text-white/90 text-xs font-medium truncate mt-0.5">{userEmail}</span>
           </div>
 

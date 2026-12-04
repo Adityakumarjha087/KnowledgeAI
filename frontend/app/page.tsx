@@ -88,7 +88,7 @@ export default function Home() {
             <p className="text-sm text-white/60 leading-relaxed font-normal">
               Combines lexical BM25 sparse keyword searches with dense vector embeddings via Reciprocal Rank Fusion for high-recall answers.
             </p>
-            <div className="pt-2 text-xs font-mono text-white/40">Vector + BM25 Search</div>
+            <div className="pt-2 text-xs font-mono text-white/50">Vector + BM25 Search</div>
           </div>
 
           <div className="black-card p-8 rounded-2xl space-y-4">
@@ -99,7 +99,7 @@ export default function Home() {
             <p className="text-sm text-white/60 leading-relaxed font-normal">
               Partitioned database boundaries, cryptographic JWT authentication, and user-scoped data access protect organizational documents.
             </p>
-            <div className="pt-2 text-xs font-mono text-white/40">JWT • SHA-256 Hashing</div>
+            <div className="pt-2 text-xs font-mono text-white/50">JWT • SHA-256 Hashing</div>
           </div>
 
           <div className="black-card p-8 rounded-2xl space-y-4">
@@ -110,7 +110,7 @@ export default function Home() {
             <p className="text-sm text-white/60 leading-relaxed font-normal">
               Continuous validation metrics scoring faithfulness, answer relevance, citation correctness, and token economics.
             </p>
-            <div className="pt-2 text-xs font-mono text-white/40">Faithfulness: 98% Recall</div>
+            <div className="pt-2 text-xs font-mono text-white/50">Faithfulness: 98% Recall</div>
           </div>
         </div>
 
@@ -136,7 +136,7 @@ export default function Home() {
       </main>
 
       {/* Footer */}
-      <footer className="border-t border-white/10 py-8 text-center text-white/40 text-xs font-mono">
+      <footer className="border-t border-white/10 py-8 text-center text-white/50 text-xs font-mono">
         Enterprise AI Knowledge Assistant • Static Clean Architecture v2.0
       </footer>
     </div>
