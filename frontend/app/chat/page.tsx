@@ -559,7 +559,7 @@ export default function ChatPage() {
 
             {generating && (
               <div role="status" className="flex items-center gap-2.5 text-white/60 text-xs font-mono pl-2">
-                <span className="w-3.5 h-3.5 border-2 border-white/20 border-t-white rounded-full animate-spin" />
+                <span className="w-3.5 h-3.5 border-2 border-white/20 border-t-white rounded-full animate-spin" aria-hidden="true" />
                 <span>Retrieving context & generating answer...</span>
               </div>
             )}
@@ -572,16 +572,16 @@ export default function ChatPage() {
               {/* Attached file status banner */}
               {attachedFileName && (
                 <div className="flex items-center gap-2.5 px-3 py-1.5 rounded-lg bg-white/5 border border-white/15 w-fit text-xs font-mono">
-                  <span className="text-white/70">📄</span>
+                  <span className="text-white/70" aria-hidden="true">📄</span>
                   <span className="text-white font-semibold truncate max-w-xs">{attachedFileName}</span>
                   {uploadingDoc ? (
-                    <span className="text-yellow-400 text-[10px] flex items-center gap-1 font-sans">
-                      <span className="w-2.5 h-2.5 border-2 border-yellow-400/20 border-t-yellow-400 rounded-full animate-spin" />
+                    <span role="status" className="text-yellow-400 text-[10px] flex items-center gap-1 font-sans">
+                      <span className="w-2.5 h-2.5 border-2 border-yellow-400/20 border-t-yellow-400 rounded-full animate-spin" aria-hidden="true" />
                       Uploading & Indexing...
                     </span>
                   ) : (
-                    <span className="text-emerald-400 text-[10px] font-sans flex items-center gap-1">
-                      <span>✓</span> Isolated in active chat
+                    <span role="status" className="text-emerald-400 text-[10px] font-sans flex items-center gap-1">
+                      <span aria-hidden="true">✓</span> Isolated in active chat
                     </span>
                   )}
                   <button
